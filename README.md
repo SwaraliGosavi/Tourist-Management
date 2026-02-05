@@ -18,5 +18,3 @@ A web-based application designed to efficiently manage tourism operations, inclu
 * Reduces redundancy and errors
 * Provides organized and accessible data
 * Ready for future scalability (e.g., automated billing, analytics dashboards)
-
-# Tourist-Management
