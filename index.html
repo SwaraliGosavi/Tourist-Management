@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tourist Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>Tourist Management System</h1>
+      <p class="subtitle">Organize and manage tourist data gracefully</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ADD TOURIST -->
+    <section class="card form-card">
+      <h2><i class="fa-solid fa-user-plus"></i> Add Tourist</h2>
+      <form action="/add" method="POST" class="add-form">
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="text" name="phone" placeholder="Phone">
+        <input type="text" name="destination" placeholder="Destination">
+        <input type="date" name="travel_date" required>
+        <button type="submit" class="btn"><i class="fa-solid fa-plus"></i> Add Tourist</button>
+      </form>
+
+      <div style="margin-top:12px;">
+        <a class="btn-outline" href="{{ url_for('packages') }}"><i class="fa-solid fa-box-open"></i> Manage Packages</a>
+      </div>
+      <div style="margin-top:12px;">
+        <a class="btn-outline" href="{{ url_for('bookings') }}"><i class="fa-solid fa-calendar-check"></i> View Bookings</a>
+      </div>
+    </section>
+
+    <!-- TOURISTS LIST -->
+    <section class="card list-card">
+      <h2><i class="fa-solid fa-list-check"></i> Tourists List</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Destination</th><th>Travel Date</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for t in tourists %}
+            <tr>
+              <td>{{ t[0] }}</td>
+              <td>{{ t[1] }}</td>
+              <td>{{ t[2] }}</td>
+              <td>{{ t[3] or '—' }}</td>
+              <td>{{ t[4] or '—' }}</td>
+              <td>{{ t[5] or '—' }}</td>
+              <td>
+                <a href="/edit/{{ t[0] }}" class="btn-outline"><i class="fa-solid fa-pen-to-square"></i></a>
+                <a href="/delete/{{ t[0] }}" class="btn-outline" onclick="return confirm('Are you sure?')"><i class="fa-solid fa-trash"></i></a>
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" style="text-align:center;color:#6b705c">No tourists found.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Tourist Management </p>
+  </footer>
+</body>
+</html>

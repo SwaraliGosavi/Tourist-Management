@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Packages — Tourist Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>Packages</h1>
+      <p class="subtitle">Manage travel packages & destinations</p>
+      
+    </div>
+  </header>
+
+  <main class="container" style="grid-template-columns:1fr 1fr;">
+    <section class="card">
+      <h2><i class="fa-solid fa-box-open"></i> Add Package</h2>
+      <form action="/packages/add" method="POST" class="add-form">
+        <input type="text" name="name" placeholder="Package name" required>
+        <select name="destination_id">
+          <option value="">-- Select Destination (optional) --</option>
+          {% for d in destinations %}
+            <option value="{{ d[0] }}">{{ d[1] }}</option>
+          {% endfor %}
+        </select>
+        <input type="number" step="0.01" name="price" placeholder="Price" required>
+        <input type="number" name="duration" placeholder="Duration (days)" required>
+        <input type="text" name="description" placeholder="Short description">
+        <button class="btn" type="submit"><i class="fa-solid fa-plus"></i> Add Package</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2><i class="fa-solid fa-list"></i> Packages List</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Destination</th><th>Price</th><th>Days</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            {% for p in packages %}
+            <tr>
+              <td>{{ p[0] }}</td><td>{{ p[1] }}</td><td>{{ p[2] }}</td><td>₹{{ p[3] }}</td><td>{{ p[4] }}</td>
+              <td>
+                <a href="/packages/delete/{{ p[0] }}" class="btn-outline" onclick="return confirm('Delete package?')">Delete</a>
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" style="text-align:center;color:#6b705c">No packages found.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+       <div class="btn-row">
+          <a href="/" class="btn-outline"><i class="fa-solid fa-arrow-left"></i> Home</a>
+        </div>
+
+        <a class="btn-outline" href="{{ url_for('add_package_page') }}"><i class="fa-solid fa-plus"></i> Add New Package</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Tourist Management </p>
+  </footer>
+</body>
+</html>
