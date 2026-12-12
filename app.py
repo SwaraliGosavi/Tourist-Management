@@ -8,8 +8,8 @@ app.secret_key = "replace_with_a_random_secret"
 # Configure DB connection (change credentials if needed)
 conn = mysql.connector.connect(
     host="localhost",
-    user="root",
-    password="@Swaraj2005",   
+    user="username",
+    password="password",   
     database="tourist_db",
     autocommit=True
 )
